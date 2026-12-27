@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        الملف الرئيسي لنمط وتصميم التطبيق الأساسي (Light Mode Theme)
+        يرث من سمة Material 3 بدون شريط نظام علوي تقليدي (NoActionBar)
+    -->
+    <style name="Base.Theme.Favorit" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- ألوان العلامة التجارية والتطبيق -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/accent</item>
+
+        <!-- ألوان حاويات العناصر والـ Chips المحددة المتباينة -->
+        <item name="colorSecondaryContainer">@color/primary_light</item>
+        <item name="colorOnSecondaryContainer">@color/primary_dark</item>
+
+        <!-- شريط الحالة وشريط التنقل الشفافين للاندماج الكامل (Edge-to-Edge) -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Favorit" parent="Base.Theme.Favorit" />
+</resources>

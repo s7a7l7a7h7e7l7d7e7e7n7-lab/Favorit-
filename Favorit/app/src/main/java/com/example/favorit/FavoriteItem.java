@@ -1,13 +1,40 @@
 package com.example.favorit;
 
+/**
+ * كلاس نموذج البيانات (Data Model Class - POJO)
+ * يمثل هذا الكلاس تمثيلاً لبيانات العنصر المفضل الواحد داخل التطبيق وفي قاعدة البيانات.
+ * يحتوي على جميع الحقول الخصائص والدوال المتعلقة بالوصول والتعديل (Getters & Setters).
+ */
 public class FavoriteItem {
+
+    // المعرف الفريد للعنصر في قاعدة البيانات (Primary Key)
     private long id;
+
+    // عنوان العنصر المفضل (مثل: اسم الموقع، المكان، أو عنوان الملاحظة)
     private String title;
+
+    // التفاصيل أو الرابط (مثل: URL أو وصف المكان أو نص الملاحظة)
     private String details;
+
+    // تصنيف العنصر (روابط LINKS / أماكن PLACES / ملاحظات NOTES / أخرى OTHERS)
     private String category;
+
+    // الطابع الزمني بوقت الإضافة بالميللي ثانية (Timestamp)
     private long timestamp;
+
+    // حالة المفضلة (مفضل true / غير مفضل false)
     private boolean isFavorite;
 
+    /**
+     * المشيد الكامل (Constructor) - يستخدم عند قراءة البيانات الموجودة مسبقاً من قاعدة البيانات
+     * 
+     * @param id المعرف الفريد
+     * @param title العنوان
+     * @param details التفاصيل أو الرابط
+     * @param category التصنيف
+     * @param timestamp وقت الإضافة
+     * @param isFavorite حالة التفضيل
+     */
     public FavoriteItem(long id, String title, String details, String category, long timestamp, boolean isFavorite) {
         this.id = id;
         this.title = title;
@@ -17,9 +44,20 @@ public class FavoriteItem {
         this.isFavorite = isFavorite;
     }
 
+    /**
+     * مشيد ثانوي (Overloaded Constructor) - يستخدم عند إضافة عنصر جديد قبل حفظه في قاعدة البيانات (بدون ID)
+     * 
+     * @param title العنوان
+     * @param details التفاصيل
+     * @param category التصنيف
+     * @param timestamp وقت الإضافة
+     * @param isFavorite حالة التفضيل
+     */
     public FavoriteItem(String title, String details, String category, long timestamp, boolean isFavorite) {
         this(-1, title, details, category, timestamp, isFavorite);
     }
+
+    // --- دال القراءة والتعديل (Getters and Setters) ---
 
     public long getId() {
         return id;

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    تصميم بطاقة العنصر المفضل الواحد (Favorite Item Layout Template)
+    تستخدم بطاقة MaterialCardView للتكرار داخل RecyclerView من خلال الـ FavoritesAdapter
+-->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -20,12 +24,12 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Top Header: Category Tag & Favorite Star Button -->
+        <!-- ===== الهيدر العلوي للبطاقة: وسام التصنيف ونجمة التفضيل ===== -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Star Favorite Toggle -->
+            <!-- زر التبديل للنجمة / المفضلة -->
             <ImageButton
                 android:id="@+id/btnStar"
                 android:layout_width="36dp"
@@ -38,7 +42,7 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_star_filled" />
 
-            <!-- Category Tag Container -->
+            <!-- وسام التصنيف (Category Tag) -->
             <LinearLayout
                 android:id="@+id/layoutCategoryTag"
                 android:layout_width="wrap_content"
@@ -74,7 +78,7 @@
 
         </RelativeLayout>
 
-        <!-- Title -->
+        <!-- ===== عنوان العنصر (Title) ===== -->
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
@@ -85,7 +89,7 @@
             android:textStyle="bold"
             tools:text="عنوان الرابط أو المكان أو الملاحظة" />
 
-        <!-- Details -->
+        <!-- ===== تفاصيل العنصر أو الوصف (Details) ===== -->
         <TextView
             android:id="@+id/tvDetails"
             android:layout_width="match_parent"
@@ -97,7 +101,7 @@
             android:textSize="14sp"
             tools:text="هنا يتم عرض التوضيح أو الرابط أو الملاحظة المحفوظة في المفضلات بصورة مرتبة وسلسة." />
 
-        <!-- Date Timestamp -->
+        <!-- ===== تاريخ الإضافة (Timestamp) ===== -->
         <TextView
             android:id="@+id/tvDate"
             android:layout_width="wrap_content"
@@ -107,7 +111,7 @@
             android:textSize="11sp"
             tools:text="تمت الإضافة: 2025/03/10" />
 
-        <!-- Divider line -->
+        <!-- خط فاصل سُفلي -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
@@ -115,14 +119,14 @@
             android:layout_marginBottom="8dp"
             android:background="@color/divider" />
 
-        <!-- Bottom Action Row -->
+        <!-- ===== أزرار التحكم السريعة (Bottom Action Buttons Row) ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <!-- Open Link Button (visible when appropriate) -->
+            <!-- زر فتح الرابط (يظهر تلقائياً عندما تحتوي التفاصيل على رابط شبكي) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenLink"
                 style="@style/Widget.Material3.Button.TextButton"
@@ -144,7 +148,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1" />
 
-            <!-- Share Button -->
+            <!-- زر المشاركة -->
             <ImageButton
                 android:id="@+id/btnShare"
                 android:layout_width="36dp"
@@ -155,7 +159,7 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_share" />
 
-            <!-- Edit Button -->
+            <!-- زر التعديل -->
             <ImageButton
                 android:id="@+id/btnEdit"
                 android:layout_width="36dp"
@@ -167,7 +171,7 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_note" />
 
-            <!-- Delete Button -->
+            <!-- زر الحذف -->
             <ImageButton
                 android:id="@+id/btnDelete"
                 android:layout_width="36dp"
