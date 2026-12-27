@@ -25,6 +25,9 @@ public class FavoriteItem {
     // حالة المفضلة (مفضل true / غير مفضل false)
     private boolean isFavorite;
 
+    // حالة التثبيت (مثبت true / غير مثبت false)
+    private boolean isPinned;
+
     /**
      * المشيد الكامل (Constructor) - يستخدم عند قراءة البيانات الموجودة مسبقاً من قاعدة البيانات
      * 
@@ -34,14 +37,20 @@ public class FavoriteItem {
      * @param category التصنيف
      * @param timestamp وقت الإضافة
      * @param isFavorite حالة التفضيل
+     * @param isPinned حالة التثبيت
      */
-    public FavoriteItem(long id, String title, String details, String category, long timestamp, boolean isFavorite) {
+    public FavoriteItem(long id, String title, String details, String category, long timestamp, boolean isFavorite, boolean isPinned) {
         this.id = id;
         this.title = title;
         this.details = details;
         this.category = category;
         this.timestamp = timestamp;
         this.isFavorite = isFavorite;
+        this.isPinned = isPinned;
+    }
+
+    public FavoriteItem(long id, String title, String details, String category, long timestamp, boolean isFavorite) {
+        this(id, title, details, category, timestamp, isFavorite, false);
     }
 
     /**
@@ -52,9 +61,14 @@ public class FavoriteItem {
      * @param category التصنيف
      * @param timestamp وقت الإضافة
      * @param isFavorite حالة التفضيل
+     * @param isPinned حالة التثبيت
      */
+    public FavoriteItem(String title, String details, String category, long timestamp, boolean isFavorite, boolean isPinned) {
+        this(-1, title, details, category, timestamp, isFavorite, isPinned);
+    }
+
     public FavoriteItem(String title, String details, String category, long timestamp, boolean isFavorite) {
-        this(-1, title, details, category, timestamp, isFavorite);
+        this(-1, title, details, category, timestamp, isFavorite, false);
     }
 
     // --- دال القراءة والتعديل (Getters and Setters) ---
@@ -105,5 +119,13 @@ public class FavoriteItem {
 
     public void setFavorite(boolean favorite) {
         isFavorite = favorite;
+    }
+
+    public boolean isPinned() {
+        return isPinned;
+    }
+
+    public void setPinned(boolean pinned) {
+        isPinned = pinned;
     }
 }

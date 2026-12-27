@@ -7,7 +7,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -201,9 +200,9 @@ public class MainActivity extends AppCompatActivity implements FavoritesAdapter.
         List<FavoriteItem> currentItems = dbHelper.getFilteredItems("ALL", "");
         if (currentItems.isEmpty()) {
             long now = System.currentTimeMillis();
-            dbHelper.insertItem(new FavoriteItem("Google Search Engine", "https://www.google.com", "LINKS", now, true));
-            dbHelper.insertItem(new FavoriteItem("Burj Khalifa - Dubai", "One of the most beautiful landmarks to visit", "PLACES", now - 3600000, true));
-            dbHelper.insertItem(new FavoriteItem("Weekly Goals", "1. Finish app development\n2. Read a new book\n3. Exercise", "NOTES", now - 7200000, false));
+            dbHelper.insertItem(new FavoriteItem("Google Search Engine", "https://www.google.com", "LINKS", now, true, false));
+            dbHelper.insertItem(new FavoriteItem("Burj Khalifa - Dubai", "One of the most beautiful landmarks to visit", "PLACES", now - 3600000, true, false));
+            dbHelper.insertItem(new FavoriteItem("Weekly Goals", "1. Finish app development\n2. Read a new book\n3. Exercise", "NOTES", now - 7200000, false, true));
         }
     }
 
@@ -249,6 +248,7 @@ public class MainActivity extends AppCompatActivity implements FavoritesAdapter.
             dialogBinding.tvDialogTitle.setText(R.string.edit_favorite);
             dialogBinding.etTitle.setText(itemToEdit.getTitle());
             dialogBinding.etDetails.setText(itemToEdit.getDetails());
+            dialogBinding.cbPin.setChecked(itemToEdit.isPinned());
 
             String category = itemToEdit.getCategory();
             if (category == null) category = "OTHERS";
@@ -265,6 +265,7 @@ public class MainActivity extends AppCompatActivity implements FavoritesAdapter.
         } else {
             // حالة الإضافة
             dialogBinding.tvDialogTitle.setText(R.string.add_favorite);
+            dialogBinding.cbPin.setChecked(false);
         }
 
         // إلغاء النافذة
@@ -296,16 +297,19 @@ public class MainActivity extends AppCompatActivity implements FavoritesAdapter.
                 category = "LINKS";
             }
 
+            boolean isPinned = dialogBinding.cbPin.isChecked();
+
             if (isEdit) {
                 // تنفيذ التحديث في قاعدة البيانات
                 itemToEdit.setTitle(title);
                 itemToEdit.setDetails(details);
                 itemToEdit.setCategory(category);
+                itemToEdit.setPinned(isPinned);
                 dbHelper.updateItem(itemToEdit);
                 Snackbar.make(binding.getRoot(), R.string.item_updated, Snackbar.LENGTH_SHORT).show();
             } else {
                 // تنفيذ الإضافة إلى قاعدة البيانات
-                FavoriteItem newItem = new FavoriteItem(title, details, category, System.currentTimeMillis(), true);
+                FavoriteItem newItem = new FavoriteItem(title, details, category, System.currentTimeMillis(), true, isPinned);
                 dbHelper.insertItem(newItem);
                 Snackbar.make(binding.getRoot(), R.string.item_added, Snackbar.LENGTH_SHORT).show();
             }
@@ -328,6 +332,19 @@ public class MainActivity extends AppCompatActivity implements FavoritesAdapter.
         item.setFavorite(newStatus);
         dbHelper.updateFavoriteStatus(item.getId(), newStatus);
         loadData();
+    }
+
+    /**
+     * حدث التبديل السريع للتثبيت
+     */
+    @Override
+    public void onPinToggle(FavoriteItem item, int position) {
+        boolean newStatus = !item.isPinned();
+        item.setPinned(newStatus);
+        dbHelper.updatePinnedStatus(item.getId(), newStatus);
+        loadData();
+        int messageRes = newStatus ? R.string.item_pinned : R.string.item_unpinned;
+        Snackbar.make(binding.getRoot(), messageRes, Snackbar.LENGTH_SHORT).show();
     }
 
     /**

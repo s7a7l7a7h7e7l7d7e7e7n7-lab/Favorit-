@@ -41,6 +41,12 @@
     <string name="item_added">Item added successfully</string>
     <string name="item_updated">Item updated successfully</string>
     <string name="item_deleted">Item deleted</string>
+    <string name="item_pinned">Item pinned to top</string>
+    <string name="item_unpinned">Item unpinned</string>
+    <string name="pin">Pin item</string>
+    <string name="unpin">Unpin item</string>
+    <string name="pinned_badge">Pinned</string>
+    <string name="pin_checkbox">Pin to top</string>
     <string name="error_empty_title">Please enter a title for the item</string>
     <string name="total_items">Total items: %1$d</string>
 

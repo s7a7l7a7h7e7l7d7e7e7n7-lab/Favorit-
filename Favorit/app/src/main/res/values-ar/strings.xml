@@ -41,6 +41,12 @@
     <string name="item_added">تمت إضافة العنصر بنجاح</string>
     <string name="item_updated">تم تحديث العنصر بنجاح</string>
     <string name="item_deleted">تم حذف العنصر</string>
+    <string name="item_pinned">تم تثبيت العنصر في الأعلى</string>
+    <string name="item_unpinned">تم إلغاء تثبيت العنصر</string>
+    <string name="pin">تثبيت العنصر</string>
+    <string name="unpin">إلغاء تثبيت العنصر</string>
+    <string name="pinned_badge">مثبّت</string>
+    <string name="pin_checkbox">تثبيت في الأعلى</string>
     <string name="error_empty_title">يرجى إدخال عنوان للعنصر</string>
     <string name="total_items">إجمالي العناصر: %1$d</string>
 

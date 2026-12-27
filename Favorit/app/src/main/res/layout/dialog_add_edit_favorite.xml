@@ -125,6 +125,17 @@
 
             </com.google.android.material.chip.ChipGroup>
 
+            <!-- خيار تثبيت العنصر في الأعلى -->
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/cbPin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/pin_checkbox"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                app:buttonTint="@color/primary" />
+
             <!-- ===== أزرار الإجراءات: حفظ وإلغاء (Action Buttons Row) ===== -->
             <LinearLayout
                 android:layout_width="match_parent"

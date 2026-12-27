@@ -32,6 +32,7 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.Favo
      */
     public interface OnFavoriteActionListener {
         void onStarToggle(FavoriteItem item, int position);
+        void onPinToggle(FavoriteItem item, int position);
         void onOpenLink(FavoriteItem item);
         void onShare(FavoriteItem item);
         void onEdit(FavoriteItem item);
@@ -132,6 +133,15 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.Favo
                 binding.btnStar.setImageResource(R.drawable.ic_star_border);
             }
 
+            // تعيين شكل وأيقونة التثبيت وشارة التثبيت
+            if (item.isPinned()) {
+                binding.btnPin.setImageResource(R.drawable.ic_pin_filled);
+                binding.layoutPinnedBadge.setVisibility(View.VISIBLE);
+            } else {
+                binding.btnPin.setImageResource(R.drawable.ic_pin_outline);
+                binding.layoutPinnedBadge.setVisibility(View.GONE);
+            }
+
             // تحديد ألوان وأيقونات ونص التصنيف مع دعم متعدد اللغات
             String category = item.getCategory() != null ? item.getCategory() : "";
 
@@ -178,6 +188,15 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.Favo
             binding.btnOpenLink.setVisibility(isUrl ? View.VISIBLE : View.GONE);
 
             // --- تعيين المستمعين للضغط على أزرار التحكم (Event Listeners) ---
+
+            binding.btnPin.setOnClickListener(v -> {
+                if (listener != null) {
+                    int pos = getBindingAdapterPosition();
+                    if (pos != RecyclerView.NO_POSITION) {
+                        listener.onPinToggle(item, pos);
+                    }
+                }
+            });
 
             binding.btnStar.setOnClickListener(v -> {
                 if (listener != null) {

@@ -24,56 +24,120 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- ===== الهيدر العلوي للبطاقة: وسام التصنيف ونجمة التفضيل ===== -->
+        <!-- ===== الهيدر العلوي للبطاقة: وسام التصنيف، أزرار التثبيت والنجمة ===== -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- زر التبديل للنجمة / المفضلة -->
-            <ImageButton
-                android:id="@+id/btnStar"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+            <!-- أزرار الهيدر العلوية: التثبيت والنجمة -->
+            <LinearLayout
+                android:id="@+id/layoutHeaderActions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/app_title"
-                android:padding="6dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_star_filled" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <!-- وسام التصنيف (Category Tag) -->
+                <!-- زر التثبيت -->
+                <ImageButton
+                    android:id="@+id/btnPin"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/pin"
+                    android:padding="6dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_pin_outline" />
+
+                <!-- زر التبديل للنجمة / المفضلة -->
+                <ImageButton
+                    android:id="@+id/btnStar"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/app_title"
+                    android:padding="6dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_star_filled" />
+
+            </LinearLayout>
+
+            <!-- منطقة شارات الهيدر (وسام التصنيف + شارة التثبيت) -->
             <LinearLayout
-                android:id="@+id/layoutCategoryTag"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:layout_toStartOf="@id/btnStar"
-                android:background="@color/cat_link_bg"
+                android:layout_toStartOf="@id/layoutHeaderActions"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="10dp"
-                android:paddingTop="4dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="4dp">
+                android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/ivCategoryIcon"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_link" />
+                <!-- وسام التصنيف (Category Tag) -->
+                <LinearLayout
+                    android:id="@+id/layoutCategoryTag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/cat_link_bg"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="4dp">
 
-                <TextView
-                    android:id="@+id/tvCategoryName"
+                    <ImageView
+                        android:id="@+id/ivCategoryIcon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_link" />
+
+                    <TextView
+                        android:id="@+id/tvCategoryName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:textColor="@color/cat_link_text"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="روابط" />
+                </LinearLayout>
+
+                <!-- شارة التثبيت (Pinned Badge) -->
+                <LinearLayout
+                    android:id="@+id/layoutPinnedBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:textColor="@color/cat_link_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    tools:text="روابط" />
+                    android:background="@color/primary_light"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="4dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_pin_filled"
+                        app:tint="@color/primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="@string/pinned_badge"
+                        android:textColor="@color/primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
             </LinearLayout>
 
         </RelativeLayout>
